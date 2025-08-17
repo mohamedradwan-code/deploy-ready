@@ -1,0 +1,720 @@
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KING METAL — ملوك الألوميتال في مصر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "metal-900": "#0a0a0b",
+                        "metal-800": "#111114", 
+                        "metal-700": "#1a1a1f",
+                        "gold": "#d4af37"
+                    },
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif']
+                    },
+                    boxShadow: {
+                        "metal": "0 0 0 1px rgba(255,255,255,0.06) inset, 0 10px 30px rgba(0,0,0,0.6)",
+                        "metal-deep": "inset 0 0 0 1px rgba(255,255,255,0.06), inset 0 10px 30px rgba(0,0,0,0.8)"
+                    },
+                    backgroundImage: {
+                        "metal-sheen": "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.02) 30%, rgba(255,255,255,0.15) 60%, rgba(255,255,255,0.02) 100%)",
+                        "metal-radial": "radial-gradient(80% 60% at 50% 0%, rgba(255,255,255,0.08), transparent)",
+                        "metallic-text": "linear-gradient(180deg,#d5d5d5 0%,#9a9a9a 40%,#2a2a2a 60%,#b5b5b5 100%)"
+                    },
+                    keyframes: {
+                        sheen: {
+                            "0%": { backgroundPosition: "-200% 0" },
+                            "100%": { backgroundPosition: "200% 0" }
+                        },
+                        doorOpen: {
+                            "0%": { transform: "translateX(0%)" },
+                            "100%": { transform: "translateX(-90%)" }
+                        },
+                        doorOpenLeft: {
+                            "0%": { transform: "translateX(0%)" },
+                            "100%": { transform: "translateX(90%)" }
+                        },
+                        glow: {
+                            "0%, 100%": { opacity: "0.3" },
+                            "50%": { opacity: "0.6" }
+                        }
+                    },
+                    animation: {
+                        sheen: "sheen 3s linear infinite",
+                        doorOpen: "doorOpen 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards",
+                        doorOpenLeft: "doorOpenLeft 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards",
+                        glow: "glow 2s ease-in-out infinite"
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* خلفية عامة سوداء أنيقة بلمعة خفيفة */
+        :root {
+            --metal-dark: #0a0a0b;
+            --metal-dark-2: #111114;
+        }
+        
+        html, body { 
+            height: 100%; 
+            background: var(--metal-dark);
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* نص معدني محفور */
+        .metallic-text {
+            background: linear-gradient(180deg,#d5d5d5 0%,#9a9a9a 40%,#2a2a2a 60%,#b5b5b5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.05), 0 -1px 0 rgba(0,0,0,0.6);
+        }
+
+        /* كارد الباب */
+        .door {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.06) inset, 0 10px 30px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+            background: #111114;
+        }
+
+        /* لوحين الباب */
+        .door-panel {
+            position: absolute;
+            top: 0; 
+            bottom: 0;
+            width: 52%;
+            background: linear-gradient(165deg, #1a1a1f, #0f0f12);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), inset 0 10px 30px rgba(0,0,0,0.8);
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .door-panel::after {
+            /* رڤيتس */
+            content: "";
+            position: absolute; 
+            inset: 0;
+            background-image: radial-gradient(#ffffff33 1px, transparent 1px);
+            background-size: 18px 18px;
+            opacity: .2;
+        }
+
+        .door-panel-right {
+            right: 50%;
+            border-radius: 0 1rem 1rem 0;
+        }
+
+        .door-panel-left {
+            left: 50%;
+            border-radius: 1rem 0 0 1rem;
+        }
+
+        /* وهج داخلي عند الفتح */
+        .door-glow {
+            position: absolute; 
+            inset: -2px;
+            background: radial-gradient(60% 50% at 50% 50%, rgba(9,117,255,0.35), transparent 60%);
+            filter: blur(24px);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .door-section.open .door-panel-right {
+            transform: translateX(-90%);
+        }
+
+        .door-section.open .door-panel-left {
+            transform: translateX(90%);
+        }
+
+        .door-section.open .door-glow {
+            opacity: 1;
+        }
+
+        .door-section.open .door-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .door-content {
+            position: relative;
+            z-index: 10;
+            padding: 1.5rem;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.4s ease 0.2s;
+        }
+
+        /* شعار معدني ثلاثي الأبعاد */
+        .logo-metal {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(145deg, #2a2a2a, #0f0f0f);
+            border-radius: 12px;
+            box-shadow: 
+                inset 0 0 0 1px rgba(255,255,255,0.1),
+                inset 0 4px 8px rgba(255,255,255,0.05),
+                inset 0 -4px 8px rgba(0,0,0,0.3),
+                0 8px 16px rgba(0,0,0,0.6);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-metal::before {
+            content: "K";
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(145deg, #ffffff, #aaaaaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 
+                0 1px 0 rgba(255,255,255,0.3),
+                0 -1px 0 rgba(0,0,0,0.8);
+        }
+
+        .logo-metal::after {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border-radius: 8px;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(0,0,0,0.3), transparent 50%);
+        }
+
+        /* تأثيرات إضافية */
+        .metal-button {
+            background: linear-gradient(145deg, #1a1a1f, #0f0f12);
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 
+                inset 0 1px 0 rgba(255,255,255,0.1),
+                0 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .metal-button:hover {
+            background: linear-gradient(145deg, #1f1f24, #14141a);
+            box-shadow: 
+                inset 0 1px 0 rgba(255,255,255,0.15),
+                0 6px 12px rgba(0,0,0,0.4);
+        }
+
+        .navbar-metal {
+            backdrop-filter: blur(12px);
+            background: rgba(0,0,0,0.7);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* موبايل فيرست */
+        @media (max-width: 640px) {
+            .door-panel {
+                width: 51%;
+            }
+            
+            .logo-metal {
+                width: 48px;
+                height: 48px;
+            }
+            
+            .logo-metal::before {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body class="font-cairo bg-metal-900 text-white">
+    <div class="min-h-screen bg-metal-radial">
+        <!-- @COMPONENT: Navbar -->
+        <header class="sticky top-0 z-50 navbar-metal">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-14 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="logo-metal"></div>
+                    <span class="metallic-text text-lg sm:text-xl font-bold">KING METAL</span>
+                </div>
+                
+                <button class="sm:hidden metal-button px-3 py-1 rounded-lg text-sm" id="mobile-menu-btn">
+                    قائمة
+                </button>
+                
+                <ul class="hidden sm:flex items-center gap-6 text-sm">
+                    <li><a href="#products" class="hover:text-gold transition-colors">المنتجات</a></li>
+                    <li><a href="#services" class="hover:text-gold transition-colors">الخدمات</a></li>
+                    <li><a href="#gallery" class="hover:text-gold transition-colors">أعمالنا</a></li>
+                    <li><a href="#about" class="hover:text-gold transition-colors">عنّا</a></li>
+                    <li><a href="#contact" class="hover:text-gold transition-colors">تواصل</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Mobile Menu -->
+            <div class="sm:hidden border-t border-white/10 px-4 py-3 bg-black/50 hidden" id="mobile-menu">
+                <ul class="flex flex-col gap-3">
+                    <li><a href="#products" class="block hover:text-gold transition-colors">المنتجات</a></li>
+                    <li><a href="#services" class="block hover:text-gold transition-colors">الخدمات</a></li>
+                    <li><a href="#gallery" class="block hover:text-gold transition-colors">أعمالنا</a></li>
+                    <li><a href="#about" class="block hover:text-gold transition-colors">عنّا</a></li>
+                    <li><a href="#contact" class="block hover:text-gold transition-colors">تواصل</a></li>
+                </ul>
+            </div>
+        </header>
+        <!-- @END_COMPONENT: Navbar -->
+
+        <main class="px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+            <!-- @COMPONENT: Hero Section -->
+            <section class="py-16 sm:py-24">
+                <div class="flex flex-col items-center text-center gap-6">
+                    <div class="flex items-center gap-4">
+                        <div class="logo-metal" style="width: 80px; height: 80px;">
+                            <style scoped>
+                                .logo-metal::before {
+                                    font-size: 36px;
+                                }
+                            </style>
+                        </div>
+                        <div>
+                            <h1 class="text-3xl sm:text-5xl font-bold tracking-wide metallic-text">
+                                KING METAL
+                            </h1>
+                            <p class="text-lg sm:text-2xl text-zinc-300 mt-2">
+                                ملوك الألوميتال في مصر
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 text-center">
+                        <p class="text-zinc-400 max-w-2xl leading-relaxed">
+                            نحن رواد صناعة الألوميتال في مصر، نقدم حلول متكاملة للأبواب والشبابيك والواجهات المعدنية بأعلى معايير الجودة والفخامة
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: Hero Section -->
+
+            <!-- @COMPONENT: DoorSection - Products -->
+            <section id="products" class="py-10 sm:py-14">
+                <div class="door door-section" data-section="products">
+                    <div class="p-5 sm:p-8">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-bold metallic-text">المنتجات</h2>
+                                <p class="mt-1 text-zinc-400">أبواب وشبابيك وأنظمة واجهات</p>
+                            </div>
+                            <button class="metal-button rounded-xl px-4 py-2 text-sm font-semibold door-toggle">
+                                افتح الباب
+                            </button>
+                        </div>
+
+                        <div class="relative mt-6 min-h-[220px] sm:min-h-[240px]">
+                            <div class="door-glow"></div>
+                            <div class="door-panel door-panel-right"></div>
+                            <div class="door-panel door-panel-left"></div>
+                            
+                            <div class="door-content">
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gold mb-3">أنظمة الألوميتال</h3>
+                                        <ul class="space-y-2 text-zinc-300">
+                                            <li>• أبواب أمان مُصفّحة عالية الجودة</li>
+                                            <li>• شبابيك بزجاج مزدوج للعزل الحراري</li>
+                                            <li>• أنظمة واجهات معدنية فاخرة</li>
+                                            <li>• إكسسوارات مضمونة ومقاسات مخصّصة</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gold mb-3">المواصفات التقنية</h3>
+                                        <ul class="space-y-2 text-zinc-300">
+                                            <li>• سماكة الألوميتال: 1.4-2.0 مم</li>
+                                            <li>• معالجة سطحية مقاومة للتآكل</li>
+                                            <li>• عزل حراري وصوتي متقدم</li>
+                                            <li>• تشطيبات معدنية أنيقة ومتنوعة</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: DoorSection - Products -->
+
+            <!-- @COMPONENT: DoorSection - Services -->
+            <section id="services" class="py-10 sm:py-14">
+                <div class="door door-section" data-section="services">
+                    <div class="p-5 sm:p-8">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-bold metallic-text">الخدمات</h2>
+                                <p class="mt-1 text-zinc-400">تصميم، توريد، تركيب، وصيانة</p>
+                            </div>
+                            <button class="metal-button rounded-xl px-4 py-2 text-sm font-semibold door-toggle">
+                                افتح الباب
+                            </button>
+                        </div>
+
+                        <div class="relative mt-6 min-h-[220px] sm:min-h-[240px]">
+                            <div class="door-glow"></div>
+                            <div class="door-panel door-panel-right"></div>
+                            <div class="door-panel door-panel-left"></div>
+                            
+                            <div class="door-content">
+                                <div class="grid sm:grid-cols-3 gap-6">
+                                    <div class="text-center">
+                                        <div class="w-16 h-16 mx-auto mb-3 bg-gold/20 rounded-xl flex items-center justify-center">
+                                            <span class="text-2xl">🏗️</span>
+                                        </div>
+                                        <h3 class="font-semibold text-gold mb-2">التصميم والتنفيذ</h3>
+                                        <p class="text-sm text-zinc-300">تصميم وتنفيذ واجهات بزجاج مزدوج حسب المواصفات المطلوبة</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-16 h-16 mx-auto mb-3 bg-gold/20 rounded-xl flex items-center justify-center">
+                                            <span class="text-2xl">🔧</span>
+                                        </div>
+                                        <h3 class="font-semibold text-gold mb-2">التركيب المتخصص</h3>
+                                        <p class="text-sm text-zinc-300">تركيب أبواب أمان مُصفّحة بواسطة فريق من الخبراء</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-16 h-16 mx-auto mb-3 bg-gold/20 rounded-xl flex items-center justify-center">
+                                            <span class="text-2xl">⚙️</span>
+                                        </div>
+                                        <h3 class="font-semibold text-gold mb-2">الصيانة المستمرة</h3>
+                                        <p class="text-sm text-zinc-300">صيانة دورية واستجابة سريعة لضمان الأداء الأمثل</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: DoorSection - Services -->
+
+            <!-- @COMPONENT: DoorSection - Gallery -->
+            <section id="gallery" class="py-10 sm:py-14">
+                <div class="door door-section" data-section="gallery">
+                    <div class="p-5 sm:p-8">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-bold metallic-text">أعمالنا</h2>
+                                <p class="mt-1 text-zinc-400">معارض ومشاريع مختارة</p>
+                            </div>
+                            <button class="metal-button rounded-xl px-4 py-2 text-sm font-semibold door-toggle">
+                                افتح الباب
+                            </button>
+                        </div>
+
+                        <div class="relative mt-6 min-h-[220px] sm:min-h-[240px]">
+                            <div class="door-glow"></div>
+                            <div class="door-panel door-panel-right"></div>
+                            <div class="door-panel door-panel-left"></div>
+                            
+                            <div class="door-content">
+                                <div class="grid sm:grid-cols-3 gap-4">
+                                    <!-- Modern glass building facade with aluminum frames -->
+                                    <div class="door bg-metal-700 rounded-lg overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" alt="Modern glass building facade" class="w-full h-32 object-cover" />
+                                        <div class="p-3">
+                                            <h4 class="font-semibold text-sm">واجهات زجاجية</h4>
+                                            <p class="text-xs text-zinc-400 mt-1">مباني تجارية وإدارية</p>
+                                        </div>
+                                    </div>
+                                    <!-- Modern aluminum windows and doors -->
+                                    <div class="door bg-metal-700 rounded-lg overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" alt="Modern aluminum windows" class="w-full h-32 object-cover" />
+                                        <div class="p-3">
+                                            <h4 class="font-semibold text-sm">شبابيك ألوميتال</h4>
+                                            <p class="text-xs text-zinc-400 mt-1">مشاريع سكنية فاخرة</p>
+                                        </div>
+                                    </div>
+                                    <!-- Industrial aluminum construction -->
+                                    <div class="door bg-metal-700 rounded-lg overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" alt="Industrial aluminum construction" class="w-full h-32 object-cover" />
+                                        <div class="p-3">
+                                            <h4 class="font-semibold text-sm">أنظمة صناعية</h4>
+                                            <p class="text-xs text-zinc-400 mt-1">مشاريع صناعية متخصصة</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 text-center">
+                                    <p class="text-zinc-300 text-sm">
+                                        صور وأعمال سابقة تُبرز اللمسة المعدنية الفاخرة والحرفية العالية في التنفيذ
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: DoorSection - Gallery -->
+
+            <!-- @COMPONENT: DoorSection - About -->
+            <section id="about" class="py-10 sm:py-14">
+                <div class="door door-section" data-section="about">
+                    <div class="p-5 sm:p-8">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-bold metallic-text">عن KING METAL</h2>
+                                <p class="mt-1 text-zinc-400">حِرفة، دقة، فخامة</p>
+                            </div>
+                            <button class="metal-button rounded-xl px-4 py-2 text-sm font-semibold door-toggle">
+                                افتح الباب
+                            </button>
+                        </div>
+
+                        <div class="relative mt-6 min-h-[220px] sm:min-h-[240px]">
+                            <div class="door-glow"></div>
+                            <div class="door-panel door-panel-right"></div>
+                            <div class="door-panel door-panel-left"></div>
+                            
+                            <div class="door-content">
+                                <div class="grid sm:grid-cols-2 gap-8">
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gold mb-4">رؤيتنا</h3>
+                                        <p class="text-zinc-300 leading-relaxed mb-4">
+                                            نحن في KING METAL نؤمن بأن الألوميتال ليس مجرد مادة بناء، بل فن وحرفة تتطلب خبرة ودقة في التنفيذ. نسعى لتقديم حلول معدنية مبتكرة تجمع بين الجمال والوظيفة.
+                                        </p>
+                                        <div class="flex items-center gap-4">
+                                            <div class="text-center">
+                                                <div class="text-2xl font-bold text-gold">15+</div>
+                                                <div class="text-xs text-zinc-400">سنة خبرة</div>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="text-2xl font-bold text-gold">500+</div>
+                                                <div class="text-xs text-zinc-400">مشروع مكتمل</div>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="text-2xl font-bold text-gold">100%</div>
+                                                <div class="text-xs text-zinc-400">رضا العملاء</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gold mb-4">التزامنا</h3>
+                                        <ul class="space-y-3 text-zinc-300">
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-gold mt-1">•</span>
+                                                <span>خبرة طويلة في حلول الألوميتال والحديد المتخصصة</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-gold mt-1">•</span>
+                                                <span>معايير جودة صارمة من أول قياس لآخر برغي</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-gold mt-1">•</span>
+                                                <span>استخدام أحدث التقنيات والمواد عالية الجودة</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-gold mt-1">•</span>
+                                                <span>فريق عمل متخصص ومدرب على أعلى المستويات</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: DoorSection - About -->
+
+            <!-- @COMPONENT: DoorSection - Contact -->
+            <section id="contact" class="py-10 sm:py-14">
+                <div class="door door-section" data-section="contact">
+                    <div class="p-5 sm:p-8">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-bold metallic-text">تواصل معنا</h2>
+                                <p class="mt-1 text-zinc-400">عرض سعر سريع</p>
+                            </div>
+                            <button class="metal-button rounded-xl px-4 py-2 text-sm font-semibold door-toggle">
+                                افتح الباب
+                            </button>
+                        </div>
+
+                        <div class="relative mt-6 min-h-[220px] sm:min-h-[240px]">
+                            <div class="door-glow"></div>
+                            <div class="door-panel door-panel-right"></div>
+                            <div class="door-panel door-panel-left"></div>
+                            
+                            <div class="door-content">
+                                <div class="grid sm:grid-cols-2 gap-8">
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gold mb-4">معلومات التواصل</h3>
+                                        <div class="space-y-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 bg-gold/20 rounded-lg flex items-center justify-center">
+                                                    <span class="text-gold">📱</span>
+                                                </div>
+                                                <div>
+                                                    <div class="font-semibold">واتساب</div>
+                                                    <a href="https://wa.me/201000000000" class="text-zinc-300 hover:text-gold transition-colors">+20 100 000 0000</a>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 bg-gold/20 rounded-lg flex items-center justify-center">
+                                                    <span class="text-gold">📞</span>
+                                                </div>
+                                                <div>
+                                                    <div class="font-semibold">تليفون</div>
+                                                    <span class="text-zinc-300">02-00000000</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 bg-gold/20 rounded-lg flex items-center justify-center">
+                                                    <span class="text-gold">✉️</span>
+                                                </div>
+                                                <div>
+                                                    <div class="font-semibold">إيميل</div>
+                                                    <a href="mailto:info@kingmetal.eg" class="text-zinc-300 hover:text-gold transition-colors">info@kingmetal.eg</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gold mb-4">اطلب عرض سعر</h3>
+                                        <div class="space-y-3">
+                                            <div class="door bg-metal-700 p-4 rounded-lg">
+                                                <div class="text-sm text-zinc-300 mb-2">خدمة عملاء متميزة</div>
+                                                <div class="text-xs text-zinc-400">استجابة سريعة خلال 24 ساعة</div>
+                                            </div>
+                                            <div class="door bg-metal-700 p-4 rounded-lg">
+                                                <div class="text-sm text-zinc-300 mb-2">استشارة مجانية</div>
+                                                <div class="text-xs text-zinc-400">زيارة موقع وقياس دقيق</div>
+                                            </div>
+                                            <div class="door bg-metal-700 p-4 rounded-lg">
+                                                <div class="text-sm text-zinc-300 mb-2">ضمان شامل</div>
+                                                <div class="text-xs text-zinc-400">ضمان على المواد والتركيب</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: DoorSection - Contact -->
+        </main>
+
+        <!-- @COMPONENT: Footer -->
+        <footer class="border-t border-white/10 mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="logo-metal" style="width: 40px; height: 40px;">
+                            <style scoped>
+                                .logo-metal::before {
+                                    font-size: 18px;
+                                }
+                            </style>
+                        </div>
+                        <div>
+                            <div class="metallic-text font-bold">KING METAL</div>
+                            <div class="text-xs text-zinc-400">ملوك الألوميتال في مصر</div>
+                        </div>
+                    </div>
+                    <div class="text-center sm:text-right">
+                        <div class="text-sm text-zinc-300">© 2024 KING METAL</div>
+                        <div class="text-xs text-zinc-400">جميع الحقوق محفوظة</div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- @END_COMPONENT: Footer -->
+    </div>
+
+    <script>
+        (function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Door section toggles
+            const doorToggles = document.querySelectorAll('.door-toggle');
+            
+            doorToggles.forEach(function(button) {
+                button.addEventListener('click', function() {
+                    const doorSection = button.closest('.door-section');
+                    const isOpen = doorSection.classList.contains('open');
+                    
+                    // Close all doors first
+                    document.querySelectorAll('.door-section').forEach(function(section) {
+                        section.classList.remove('open');
+                        const btn = section.querySelector('.door-toggle');
+                        if (btn) btn.textContent = 'افتح الباب';
+                    });
+                    
+                    // Toggle current door
+                    if (!isOpen) {
+                        doorSection.classList.add('open');
+                        button.textContent = 'اقفل الباب';
+                    }
+                });
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (mobileMenu) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+
+            // Add intersection observer for section highlighting
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            const sections = document.querySelectorAll('section[id]');
+            
+            const observerOptions = {
+                rootMargin: '-20% 0px -70% 0px',
+                threshold: 0
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(function(link) {
+                            link.classList.remove('text-gold');
+                            if (link.getAttribute('href') === '#' + entry.target.id) {
+                                link.classList.add('text-gold');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(function(section) {
+                observer.observe(section);
+            });
+        })();
+    </script>
+</body>
+</html>

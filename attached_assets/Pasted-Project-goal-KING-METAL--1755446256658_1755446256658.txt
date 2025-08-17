@@ -1,0 +1,469 @@
+Project goal: إنتاج موقع تسويقي سريع وريسپونسيف لشركة KING METAL (سلوغان: “ملوك الألوميتال في مصر”) مع ثيم أسود معدني لامع، وسكاشن بشكل بيبان مُصفّحة بتتفتح وتتقفل، وجاهز للنشر على Vercel بلا أخطاء.
+
+Tech stack (إجباري):
+
+Next.js 14 (App Router) + TypeScript
+
+Tailwind CSS
+
+Framer Motion (للحركة السريعة)
+
+@vercel/analytics (مفعّلة من البداية)
+
+لا تعتمد على أي سيرفر API داخلي — كل الصفحات Static لتجنّب مشاكل الدپلوي.
+
+RTL عربي بالكامل، خط Cairo.
+
+إنشئ المشروع بالهيكل والمحتوى التالي حرفيًا:
+
+/package.json
+/next.config.mjs
+/postcss.config.js
+/tailwind.config.ts
+/tsconfig.json
+/app/layout.tsx
+/app/page.tsx
+/app/globals.css
+/components/DoorSection.tsx
+/components/MetallicLogo.tsx
+/components/Navbar.tsx
+/components/Footer.tsx
+/public/logo.svg
+/README.md
+
+
+package.json
+
+{
+  "name": "king-metal",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.3.0",
+    "clsx": "^2.0.0",
+    "framer-motion": "^10.18.0",
+    "next": "14.2.4",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "10.4.19",
+    "postcss": "8.4.38",
+    "tailwindcss": "3.4.3",
+    "typescript": "5.4.5"
+  }
+}
+
+
+next.config.mjs (ثابت لضمان دپلوي نظيف)
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+  images: { remotePatterns: [] },
+  experimental: { optimizeCss: true },
+  eslint: { ignoreDuringBuilds: true },
+  typescript: { ignoreBuildErrors: true }
+};
+export default nextConfig;
+
+
+postcss.config.js
+
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {}
+  }
+};
+
+
+tailwind.config.ts
+
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        "metal-900": "#0a0a0b",
+        "metal-800": "#111114",
+        "metal-700": "#1a1a1f",
+        "gold": "#d4af37"
+      },
+      boxShadow: {
+        "metal": "0 0 0 1px rgba(255,255,255,0.06) inset, 0 10px 30px rgba(0,0,0,0.6)"
+      },
+      backgroundImage: {
+        "metal-sheen":
+          "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.02) 30%, rgba(255,255,255,0.15) 60%, rgba(255,255,255,0.02) 100%)",
+        "metal-radial":
+          "radial-gradient(80% 60% at 50% 0%, rgba(255,255,255,0.08), transparent)"
+      },
+      keyframes: {
+        sheen: {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" }
+        }
+      },
+      animation: { sheen: "sheen 3s linear infinite" }
+    }
+  },
+  plugins: []
+};
+export default config;
+
+
+tsconfig.json
+
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "paths": { "@/*": ["./*"] }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules"]
+}
+
+
+app/layout.tsx (Analytics مفعّل + RTL + ثيم أسود)
+
+import type { Metadata } from "next";
+import "./globals.css";
+import { Analytics } from "@vercel/analytics/react";
+import { Cairo } from "next/font/google";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+const cairo = Cairo({ subsets: ["arabic"], weight: ["400", "600", "700"] });
+
+export const metadata: Metadata = {
+  title: "KING METAL — ملوك الألوميتال في مصر",
+  description:
+    "أبواب وشبابيك ألوميتال وأنظمة واجهات معدنية بلمسة فاخرة. KING METAL — ملوك الألوميتال في مصر.",
+  icons: { icon: "/logo.svg" }
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ar" dir="rtl">
+      <body className={`${cairo.className} bg-metal-900 text-white`}>
+        <div className="min-h-dvh bg-metal-radial">
+          <Navbar />
+          {children}
+          <Footer />
+        </div>
+        <Analytics />
+      </body>
+    </html>
+  );
+}
+
+
+app/page.tsx (سكاشن = بيبان مُصفّحة)
+
+import MetallicLogo from "@/components/MetallicLogo";
+import DoorSection from "@/components/DoorSection";
+
+export default function Home() {
+  return (
+    <main className="px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+      {/* HERO */}
+      <section className="py-16 sm:py-24">
+        <div className="flex flex-col items-center text-center gap-6">
+          <MetallicLogo />
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-wide">
+            KING METAL
+          </h1>
+          <p className="text-lg sm:text-2xl text-zinc-300">
+            ملوك الألوميتال في مصر
+          </p>
+        </div>
+      </section>
+
+      {/* أبواب / سكاشن */}
+      <DoorSection id="products" title="المنتجات" subtitle="أبواب وشبابيك وأنظمة واجهات">
+        <p className="leading-8 text-zinc-300">
+          نظم ألوميتال حديثة، إكسسوارات مضمونة، مقاسات مخصّصة، وتشطيبات معدنية أنيقة.
+        </p>
+      </DoorSection>
+
+      <DoorSection id="services" title="الخدمات" subtitle="تصميم، توريد، تركيب، وصيانة">
+        <ul className="list-disc pr-5 space-y-2 text-zinc-300">
+          <li>تصميم وتنفيذ واجهات بزجاج مزدوج.</li>
+          <li>تركيب أبواب أمان مُصفّحة.</li>
+          <li>صيانة دورية واستجابة سريعة.</li>
+        </ul>
+      </DoorSection>
+
+      <DoorSection id="gallery" title="أعمالنا" subtitle="معارض ومشاريع مختارة">
+        <p className="text-zinc-300">صور وأعمال سابقة تُبرز اللمسة المعدنية الفاخرة.</p>
+      </DoorSection>
+
+      <DoorSection id="about" title="عن KING METAL" subtitle="حِرفة، دقة، فخامة">
+        <p className="text-zinc-300">
+          خبرة طويلة في حلول الألوميتال والحديد، ومعايير جودة صارمة من أول قياس لآخر برغي.
+        </p>
+      </DoorSection>
+
+      <DoorSection id="contact" title="تواصل معنا" subtitle="عرض سعر سريع">
+        <div className="space-y-3 text-zinc-300">
+          <p>واتساب: <a className="underline" href="https://wa.me/201000000000">+20 100 000 0000</a></p>
+          <p>تليفون: 02-00000000</p>
+          <p>إيميل: <a className="underline" href="mailto:info@kingmetal.eg">info@kingmetal.eg</a></p>
+        </div>
+      </DoorSection>
+    </main>
+  );
+}
+
+
+app/globals.css (ستايل معدني لامع + تفاصيل رڤيتس للباب)
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* خلفية عامة سوداء أنيقة بلمعة خفيفة */
+:root {
+  --metal-dark: #0a0a0b;
+  --metal-dark-2: #111114;
+}
+html, body { height: 100%; background: var(--metal-dark); }
+
+/* نص معدني محفور */
+.metallic-text {
+  background: linear-gradient(180deg,#d5d5d5 0%,#9a9a9a 40%,#2a2a2a 60%,#b5b5b5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.05), 0 -1px 0 rgba(0,0,0,0.6);
+}
+
+/* كارد الباب */
+.door {
+  @apply relative overflow-hidden rounded-2xl shadow-metal border border-white/10 bg-metal-800;
+}
+
+/* لوحين الباب */
+.door-panel {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 52%;
+  background: linear-gradient(165deg, #1a1a1f, #0f0f12);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), inset 0 10px 30px rgba(0,0,0,0.8);
+}
+.door-panel::after {
+  /* رڤيتس */
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(#ffffff33 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: .2;
+}
+/* وهج داخلي عند الفتح */
+.door-glow {
+  position: absolute; inset: -2px;
+  background: radial-gradient(60% 50% at 50% 50%, rgba(9,117,255,0.35), transparent 60%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+
+components/MetallicLogo.tsx
+
+"use client";
+
+export default function MetallicLogo() {
+  return (
+    <div className="flex items-center gap-3">
+      <img src="/logo.svg" alt="KING METAL" className="h-12 w-12" />
+      <span className="metallic-text text-2xl sm:text-3xl font-extrabold">
+        KING METAL
+      </span>
+    </div>
+  );
+}
+
+
+components/DoorSection.tsx (الفتح/القفل بحركة سريعة)
+
+"use client";
+
+import { motion } from "framer-motion";
+import { useState } from "react";
+import clsx from "clsx";
+
+type Props = {
+  id: string;
+  title: string;
+  subtitle?: string;
+  children: React.ReactNode;
+  defaultOpen?: boolean;
+};
+
+export default function DoorSection({
+  id,
+  title,
+  subtitle,
+  children,
+  defaultOpen = false
+}: Props) {
+  const [open, setOpen] = useState(defaultOpen);
+
+  return (
+    <section id={id} className="py-10 sm:py-14">
+      <div className="door p-5 sm:p-8">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold metallic-text">{title}</h2>
+            {subtitle && (
+              <p className="mt-1 text-zinc-400">{subtitle}</p>
+            )}
+          </div>
+          <button
+            className={clsx(
+              "rounded-xl px-4 py-2 text-sm font-semibold border",
+              "border-white/15 bg-black/30 hover:bg-black/50 transition"
+            )}
+            onClick={() => setOpen(v => !v)}
+            aria-expanded={open}
+            aria-controls={`${id}-content`}
+          >
+            {open ? "اقفل الباب" : "افتح الباب"}
+          </button>
+        </div>
+
+        {/* محتوى الباب */}
+        <div className="relative mt-6 min-h-[220px] sm:min-h-[240px]">
+          {/* وهج داخلي */}
+          {open && <div className="door-glow" />}
+
+          {/* لوحين الباب */}
+          <motion.div
+            className="door-panel right-1/2 rounded-r-2xl"
+            animate={{ x: open ? "-90%" : "0%" }}
+            transition={{ type: "spring", stiffness: 120, damping: 16 }}
+          />
+          <motion.div
+            className="door-panel left-1/2 rounded-l-2xl"
+            animate={{ x: open ? "90%" : "0%" }}
+            transition={{ type: "spring", stiffness: 120, damping: 16 }}
+          />
+
+          {/* المحتوى الداخلي */}
+          <motion.div
+            id={`${id}-content`}
+            className="relative z-10 p-4 sm:p-6"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: open ? 1 : 0, y: open ? 0 : 8 }}
+            transition={{ duration: 0.25 }}
+            aria-hidden={!open}
+          >
+            {children}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+components/Navbar.tsx
+
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+
+const links = [
+  { href: "#products", label: "المنتجات" },
+  { href: "#services", label: "الخدمات" },
+  { href: "#gallery", label: "أعمالنا" },
+  { href: "#about", label: "عنّا" },
+  { href: "#contact", label: "تواصل" }
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="sticky top-0 z-50 backdrop-blur bg-black/30 border-b border-white/10">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-14 flex items-center justify-between">
+        <Link href="#" className="font-bold metallic-text">KING METAL</Link>
+        <button className="sm:hidden px-3 py-1 border border-white/15 rounded-lg" onClick={() => setOpen(v=>!v)}>
+          قائمة
+        </button>
+        <ul className="hidden sm:flex items-center gap-6 text-sm">
+          {links.map(l => (
+            <li key={l.href}>
+              <a href={l.href} className="hover:underline">{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {open && (
+        <div className="sm:hidden border-t border-white/10 px-4 py-3 bg-black/50">
+          <ul className="flex flex-col gap-3">
+            {links.map(l => (
+              <li key={l.href}>
+                <a onClick={()=>setOpen(false)} href={l.href} className="block py-1">{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
+  );
+}
+
+
+components/Footer.tsx
+
+export default function Footer() {
+  return (
+    <footer className="mt-16 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 text-sm text-zinc-400">
+        <p>© {new Date().getFullYear()} KING METAL — جميع الحقوق محفوظة.</p>
+      </div>
+    </footer>
+  );
+}
+
+
+public/logo.svg (تاج محفور أسود لامع)
+
+README.md (خلاصة تشغيل ونشر بدون مشاكل)
+
+# KING METAL — Next.js 14
+- RTL عربي، ثيم أسود معدني، سكاشن على هيئة أبواب متحركة.
+- مفعّل: @vercel/analytics عبر `<Analytics />` في `app/layout.tsx`.
+
+## تشغيل محلي
+```bash
+npm i
+npm run dev
+
+بناء
+npm run build
+npm start

@@ -1,0 +1,609 @@
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KING METAL — ملوك الألوميتال في مصر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "metal-900": "#0a0a0b",
+                        "metal-800": "#111114", 
+                        "metal-700": "#1a1a1f",
+                        "gold": "#d4af37",
+                        "gold-light": "#ffd700"
+                    },
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif']
+                    },
+                    boxShadow: {
+                        "metal": "0 0 0 1px rgba(255,255,255,0.06) inset, 0 10px 30px rgba(0,0,0,0.6)",
+                        "metal-glow": "0 0 20px rgba(212, 175, 55, 0.3), 0 0 40px rgba(212, 175, 55, 0.1)"
+                    },
+                    backgroundImage: {
+                        "metal-sheen": "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.02) 30%, rgba(255,255,255,0.15) 60%, rgba(255,255,255,0.02) 100%)",
+                        "metal-radial": "radial-gradient(80% 60% at 50% 0%, rgba(255,255,255,0.08), transparent)",
+                        "metallic-text": "linear-gradient(180deg, #e8e8e8 0%, #c0c0c0 25%, #8a8a8a 50%, #6a6a6a 75%, #d4d4d4 100%)"
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #0a0a0b;
+        }
+        
+        .metallic-text {
+            background: linear-gradient(180deg, #e8e8e8 0%, #c0c0c0 25%, #8a8a8a 50%, #6a6a6a 75%, #d4d4d4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.1);
+        }
+        
+        .gold-metallic {
+            background: linear-gradient(180deg, #ffd700 0%, #d4af37 50%, #b8941f 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.2);
+        }
+        
+        .door-panel {
+            background: linear-gradient(165deg, #1a1a1f 0%, #0f0f12 100%);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), inset 0 10px 30px rgba(0,0,0,0.8);
+        }
+        
+        .door-panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(#ffffff22 1px, transparent 1px);
+            background-size: 18px 18px;
+            opacity: 0.3;
+        }
+        
+        .door-glow {
+            background: radial-gradient(60% 50% at 50% 50%, rgba(212, 175, 55, 0.4), transparent 70%);
+            filter: blur(20px);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .crown-glow {
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.6)) drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
+        }
+    </style>
+</head>
+<body class="bg-metal-900 text-white min-h-screen">
+    <!-- Background -->
+    <div class="fixed inset-0 bg-metal-radial pointer-events-none"></div>
+    
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 nav-blur bg-black/30 border-b border-white/10">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Crown Logo -->
+                <svg class="w-8 h-8 crown-glow" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="crownGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ffd700"/>
+                            <stop offset="50%" style="stop-color:#d4af37"/>
+                            <stop offset="100%" style="stop-color:#b8941f"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Crown base -->
+                    <rect x="10" y="60" width="80" height="15" fill="url(#crownGradient)" stroke="#ffd700" stroke-width="1"/>
+                    <!-- Crown points -->
+                    <polygon points="15,60 25,25 35,60" fill="url(#crownGradient)" stroke="#ffd700" stroke-width="1"/>
+                    <polygon points="30,60 40,15 50,60" fill="url(#crownGradient)" stroke="#ffd700" stroke-width="1"/>
+                    <polygon points="45,60 55,20 65,60" fill="url(#crownGradient)" stroke="#ffd700" stroke-width="1"/>
+                    <polygon points="60,60 70,25 80,60" fill="url(#crownGradient)" stroke="#ffd700" stroke-width="1"/>
+                    <!-- Gems -->
+                    <circle cx="40" cy="35" r="3" fill="#ffffff" opacity="0.8"/>
+                    <circle cx="55" cy="40" r="2" fill="#ffffff" opacity="0.8"/>
+                    <circle cx="25" cy="45" r="2" fill="#ffffff" opacity="0.8"/>
+                    <circle cx="70" cy="45" r="2" fill="#ffffff" opacity="0.8"/>
+                </svg>
+                <span class="metallic-text text-xl font-bold tracking-wide">KING METAL</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                <li><a href="#products" class="hover:text-gold transition-colors">المنتجات</a></li>
+                <li><a href="#services" class="hover:text-gold transition-colors">الخدمات</a></li>
+                <li><a href="#gallery" class="hover:text-gold transition-colors">أعمالنا</a></li>
+                <li><a href="#about" class="hover:text-gold transition-colors">عنّا</a></li>
+                <li><a href="#contact" class="hover:text-gold transition-colors">تواصل</a></li>
+            </ul>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden px-4 py-2 border border-white/20 rounded-lg bg-black/30 hover:bg-black/50 transition-colors" onclick="toggleMobileMenu()">
+                قائمة
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-black/50 nav-blur">
+            <ul class="flex flex-col gap-4 p-4">
+                <li><a href="#products" class="block py-2 hover:text-gold transition-colors">المنتجات</a></li>
+                <li><a href="#services" class="block py-2 hover:text-gold transition-colors">الخدمات</a></li>
+                <li><a href="#gallery" class="block py-2 hover:text-gold transition-colors">أعمالنا</a></li>
+                <li><a href="#about" class="block py-2 hover:text-gold transition-colors">عنّا</a></li>
+                <li><a href="#contact" class="block py-2 hover:text-gold transition-colors">تواصل</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="relative px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+        <!-- HERO Section -->
+        <section class="py-20 sm:py-32">
+            <div class="flex flex-col items-center text-center gap-8">
+                <!-- Large Crown Logo -->
+                <div class="crown-glow">
+                    <svg class="w-32 h-24 sm:w-40 sm:h-30" viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="largeCrownGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffd700"/>
+                                <stop offset="30%" style="stop-color:#d4af37"/>
+                                <stop offset="70%" style="stop-color:#b8941f"/>
+                                <stop offset="100%" style="stop-color:#8b7355"/>
+                            </linearGradient>
+                            <linearGradient id="gemGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffffff"/>
+                                <stop offset="100%" style="stop-color:#e0e0e0"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Crown base -->
+                        <rect x="20" y="90" width="120" height="25" fill="url(#largeCrownGradient)" stroke="#ffd700" stroke-width="2" rx="3"/>
+                        <!-- Crown points -->
+                        <polygon points="25,90 40,35 55,90" fill="url(#largeCrownGradient)" stroke="#ffd700" stroke-width="2"/>
+                        <polygon points="45,90 60,15 75,90" fill="url(#largeCrownGradient)" stroke="#ffd700" stroke-width="2"/>
+                        <polygon points="65,90 80,20 95,90" fill="url(#largeCrownGradient)" stroke="#ffd700" stroke-width="2"/>
+                        <polygon points="85,90 100,25 115,90" fill="url(#largeCrownGradient)" stroke="#ffd700" stroke-width="2"/>
+                        <polygon points="105,90 120,35 135,90" fill="url(#largeCrownGradient)" stroke="#ffd700" stroke-width="2"/>
+                        <!-- Central gem -->
+                        <circle cx="80" cy="45" r="6" fill="url(#gemGradient)" stroke="#d4af37" stroke-width="1"/>
+                        <!-- Side gems -->
+                        <circle cx="60" cy="55" r="4" fill="url(#gemGradient)" stroke="#d4af37" stroke-width="1"/>
+                        <circle cx="100" cy="55" r="4" fill="url(#gemGradient)" stroke="#d4af37" stroke-width="1"/>
+                        <circle cx="40" cy="65" r="3" fill="url(#gemGradient)" stroke="#d4af37" stroke-width="1"/>
+                        <circle cx="120" cy="65" r="3" fill="url(#gemGradient)" stroke="#d4af37" stroke-width="1"/>
+                        <!-- Decorative elements -->
+                        <rect x="35" y="98" width="90" height="3" fill="#ffd700" opacity="0.8"/>
+                        <rect x="40" y="105" width="80" height="2" fill="#d4af37" opacity="0.6"/>
+                    </svg>
+                </div>
+                
+                <!-- Company Name -->
+                <h1 class="metallic-text text-4xl sm:text-6xl lg:text-7xl font-black tracking-wide">
+                    KING METAL
+                </h1>
+                
+                <!-- Slogan -->
+                <p class="gold-metallic text-xl sm:text-3xl lg:text-4xl font-bold">
+                    ملوك الألوميتال في مصر
+                </p>
+                
+                <!-- Subtitle -->
+                <p class="text-lg sm:text-xl text-zinc-300 max-w-2xl leading-relaxed">
+                    خبرة طويلة في حلول الألوميتال والحديد الفاخرة مع معايير جودة صارمة وتشطيبات معدنية أنيقة
+                </p>
+            </div>
+        </section>
+
+        <!-- Door Sections -->
+        
+        <!-- Products Section -->
+        <section id="products" class="py-10 sm:py-14">
+            <div class="relative overflow-hidden rounded-2xl shadow-metal border border-white/10 bg-metal-800 p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-3xl sm:text-4xl font-bold metallic-text">المنتجات</h2>
+                        <p class="mt-2 text-zinc-400 text-lg">أبواب وشبابيك وأنظمة واجهات</p>
+                    </div>
+                    <button class="door-toggle px-6 py-3 text-sm font-semibold border border-white/15 bg-black/30 hover:bg-black/50 transition-all rounded-xl hover:shadow-metal-glow" 
+                            onclick="toggleDoor('products')" data-section="products">
+                        افتح الباب
+                    </button>
+                </div>
+
+                <div class="door-container relative min-h-[280px] sm:min-h-[320px]" data-section="products">
+                    <!-- Door Glow Effect -->
+                    <div class="door-glow-effect absolute inset-0 opacity-0 transition-opacity duration-500 pointer-events-none"></div>
+                    
+                    <!-- Left Door Panel -->
+                    <div class="door-panel absolute top-0 bottom-0 right-1/2 w-1/2 rounded-r-2xl transition-transform duration-700 ease-out transform translate-x-0" data-door="right"></div>
+                    
+                    <!-- Right Door Panel -->
+                    <div class="door-panel absolute top-0 bottom-0 left-1/2 w-1/2 rounded-l-2xl transition-transform duration-700 ease-out transform translate-x-0" data-door="left"></div>
+                    
+                    <!-- Content -->
+                    <div class="door-content relative z-10 p-6 sm:p-8 opacity-0 transition-all duration-500 transform translate-y-4">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-xl font-bold text-gold mb-4">منتجاتنا المتميزة</h3>
+                                <ul class="space-y-3 text-zinc-300 leading-relaxed">
+                                    <li class="flex items-center gap-3">
+                                        <span class="w-2 h-2 bg-gold rounded-full"></span>
+                                        نظم ألوميتال حديثة عالية الجودة
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <span class="w-2 h-2 bg-gold rounded-full"></span>
+                                        إكسسوارات مضمونة ومعتمدة دولياً
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <span class="w-2 h-2 bg-gold rounded-full"></span>
+                                        مقاسات مخصّصة حسب الطلب
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <span class="w-2 h-2 bg-gold rounded-full"></span>
+                                        تشطيبات معدنية أنيقة وفاخرة
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gold mb-4">التخصصات</h3>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-black/30 p-4 rounded-lg border border-white/10">
+                                        <h4 class="font-semibold text-zinc-200">الأبواب</h4>
+                                        <p class="text-sm text-zinc-400 mt-1">أمان ومتانة</p>
+                                    </div>
+                                    <div class="bg-black/30 p-4 rounded-lg border border-white/10">
+                                        <h4 class="font-semibold text-zinc-200">الشبابيك</h4>
+                                        <p class="text-sm text-zinc-400 mt-1">عزل وجمال</p>
+                                    </div>
+                                    <div class="bg-black/30 p-4 rounded-lg border border-white/10">
+                                        <h4 class="font-semibold text-zinc-200">الواجهات</h4>
+                                        <p class="text-sm text-zinc-400 mt-1">تصميم عصري</p>
+                                    </div>
+                                    <div class="bg-black/30 p-4 rounded-lg border border-white/10">
+                                        <h4 class="font-semibold text-zinc-200">الديكور</h4>
+                                        <p class="text-sm text-zinc-400 mt-1">لمسة فنية</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-10 sm:py-14">
+            <div class="relative overflow-hidden rounded-2xl shadow-metal border border-white/10 bg-metal-800 p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-3xl sm:text-4xl font-bold metallic-text">الخدمات</h2>
+                        <p class="mt-2 text-zinc-400 text-lg">تصميم، توريد، تركيب، وصيانة</p>
+                    </div>
+                    <button class="door-toggle px-6 py-3 text-sm font-semibold border border-white/15 bg-black/30 hover:bg-black/50 transition-all rounded-xl hover:shadow-metal-glow" 
+                            onclick="toggleDoor('services')" data-section="services">
+                        افتح الباب
+                    </button>
+                </div>
+
+                <div class="door-container relative min-h-[280px] sm:min-h-[320px]" data-section="services">
+                    <div class="door-glow-effect absolute inset-0 opacity-0 transition-opacity duration-500 pointer-events-none"></div>
+                    <div class="door-panel absolute top-0 bottom-0 right-1/2 w-1/2 rounded-r-2xl transition-transform duration-700 ease-out transform translate-x-0" data-door="right"></div>
+                    <div class="door-panel absolute top-0 bottom-0 left-1/2 w-1/2 rounded-l-2xl transition-transform duration-700 ease-out transform translate-x-0" data-door="left"></div>
+                    
+                    <div class="door-content relative z-10 p-6 sm:p-8 opacity-0 transition-all duration-500 transform translate-y-4">
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-black/30 p-6 rounded-xl border border-white/10">
+                                <h3 class="text-xl font-bold text-gold mb-4">التصميم</h3>
+                                <ul class="space-y-2 text-zinc-300">
+                                    <li>• تصميم واجهات بزجاج مزدوج</li>
+                                    <li>• مخططات هندسية دقيقة</li>
+                                    <li>• محاكاة ثلاثية الأبعاد</li>
+                                </ul>
+                            </div>
+                            <div class="bg-black/30 p-6 rounded-xl border border-white/10">
+                                <h3 class="text-xl font-bold text-gold mb-4">التركيب</h3>
+                                <ul class="space-y-2 text-zinc-300">
+                                    <li>• تركيب أبواب أمان مُصفّحة</li>
+                                    <li>• فرق عمل متخصصة</li>
+                                    <li>• ضمان الجودة والإتقان</li>
+                                </ul>
+                            </div>
+                            <div class="bg-black/30 p-6 rounded-xl border border-white/10">
+                                <h3 class="text-xl font-bold text-gold mb-4">الصيانة</h3>
+                                <ul class="space-y-2 text-zinc-300">
+                                    <li>• صيانة دورية شاملة</li>
+                                    <li>• استجابة سريعة 24/7</li>
+                                    <li>• قطع غيار أصلية</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-10 sm:py-14">
+            <div class="relative overflow-hidden rounded-2xl shadow-metal border border-white/10 bg-metal-800 p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-3xl sm:text-4xl font-bold metallic-text">أعمالنا</h2>
+                        <p class="mt-2 text-zinc-400 text-lg">معارض ومشاريع مختارة</p>
+                    </div>
+                    <button class="door-toggle px-6 py-3 text-sm font-semibold border border-white/15 bg-black/30 hover:bg-black/50 transition-all rounded-xl hover:shadow-metal-glow" 
+                            onclick="toggleDoor('gallery')" data-section="gallery">
+                        افتح الباب
+                    </button>
+                </div>
+
+                <div class="door-container relative min-h-[280px] sm:min-h-[320px]" data-section="gallery">
+                    <div class="door-glow-effect absolute inset-0 opacity-0 transition-opacity duration-500 pointer-events-none"></div>
+                    <div class="door-panel absolute top-0 bottom-0 right-1/2 w-1/2 rounded-r-2xl transition-transform duration-700 ease-out transform translate-x-0" data-door="right"></div>
+                    <div class="door-panel absolute top-0 bottom-0 left-1/2 w-1/2 rounded-l-2xl transition-transform duration-700 ease-out transform translate-x-0" data-door="left"></div>
+                    
+                    <div class="door-content relative z-10 p-6 sm:p-8 opacity-0 transition-all duration-500 transform translate-y-4">
+                        <div class="text-center">
+                            <h3 class="text-xl font-bold text-gold mb-6">مشاريع متميزة</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="bg-black/30 p-4 rounded-lg border border-white/10 text-center">
+                                    <div class="w-12 h-12 bg-gold/20 rounded-lg mx-auto mb-2 flex items-center justify-center">
+                                        <span class="text-gold font-bold">🏢</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-300">مباني إدارية</p>
+                                </div>
+                                <div class="bg-black/30 p-4 rounded-lg border border-white/10 text-center">
+                                    <div class="w-12 h-12 bg-gold/20 rounded-lg mx-auto mb-2 flex items-center justify-center">
+                                        <span class="text-gold font-bold">🏪</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-300">محلات تجارية</p>
+                                </div>
+                                <div class="bg-black/30 p-4 rounded-lg border border-white/10 text-center">
+                                    <div class="w-12 h-12 bg-gold/20 rounded-lg mx-auto mb-2 flex items-center justify-center">
+                                        <span class="text-gold font-bold">🏠</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-300">فيلات سكنية</p>
+                                </div>
+                                <div class="bg-black/30 p-4 rounded-lg border border-white/10 text-center">
+                                    <div class="w-12 h-12 bg-gold/20 rounded-lg mx-auto mb-2 flex items-center justify-center">
+                                        <span class="text-gold font-bold">🏭</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-300">مصانع ومعامل</p>
+                                </div>
+                            </div>
+                            <p class="text-zinc-300 mt-6 leading-relaxed">
+                                صور وأعمال سابقة تُبرز اللمسة المعدنية الفاخرة والحرفية العالية في كل مشروع نقوم بتنفيذه
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-10 sm:py-14">
+            <div class="relative overflow-hidden rounded-2xl shadow-metal border border-white/10 bg-metal-800 p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-3xl sm:text-4xl font-bold metallic-text">عن KING METAL</h2>
+                        <p class="mt-2 text-zinc-400 text-lg">حِرفة، دقة، فخامة</p>
+                    </div>
+                    <button class="door-toggle px-6 py-3 text-sm font-semibold border border-white/15 bg-black/30 hover:bg-black/50 transition-all rounded-xl hover:shadow-metal-glow" 
+                            onclick="toggleDoor('about')" data-section="about">
+                        افتح الباب
+                    </button>
+                </div>
+
+                <div class="door-container relative min-h-[280px] sm:min-h-[320px]" data-section="about">
+                    <div class="door-glow-effect absolute inset-0 opacity-0 transition-opacity duration-500 pointer-events-none"></div>
+                    <div class="door-panel absolute top-0 bottom-0 right-1/2 w-1/2 rounded-r-2xl transition-transform duration-700 ease-out transform translate-x-0" data-door="right"></div>
+                    <div class="door-panel absolute top-0 bottom-0 left-1/2 w-1/2 rounded-l-2xl transition-transform duration-700 ease-out transform translate-x-0" data-door="left"></div>
+                    
+                    <div class="door-content relative z-10 p-6 sm:p-8 opacity-0 transition-all duration-500 transform translate-y-4">
+                        <div class="max-w-4xl">
+                            <h3 class="text-2xl font-bold text-gold mb-6">رؤيتنا ورسالتنا</h3>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div>
+                                    <h4 class="text-lg font-bold text-zinc-200 mb-3">خبرة طويلة</h4>
+                                    <p class="text-zinc-300 leading-relaxed mb-4">
+                                        خبرة طويلة في حلول الألوميتال والحديد، ومعايير جودة صارمة من أول قياس لآخر برغي.
+                                    </p>
+                                    <h4 class="text-lg font-bold text-zinc-200 mb-3">التزام بالجودة</h4>
+                                    <p class="text-zinc-300 leading-relaxed">
+                                        نلتزم بأعلى معايير الجودة العالمية ونستخدم أحدث التقنيات في التصنيع والتركيب.
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-zinc-200 mb-3">فريق متخصص</h4>
+                                    <p class="text-zinc-300 leading-relaxed mb-4">
+                                        فريق من المهندسين والحرفيين المتخصصين في مجال الألوميتال والحديد.
+                                    </p>
+                                    <h4 class="text-lg font-bold text-zinc-200 mb-3">خدمة شاملة</h4>
+                                    <p class="text-zinc-300 leading-relaxed">
+                                        من التصميم والتصنيع إلى التركيب والصيانة، نقدم خدمة شاملة ومتكاملة.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-10 sm:py-14">
+            <div class="relative overflow-hidden rounded-2xl shadow-metal border border-white/10 bg-metal-800 p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-3xl sm:text-4xl font-bold metallic-text">تواصل معنا</h2>
+                        <p class="mt-2 text-zinc-400 text-lg">عرض سعر سريع</p>
+                    </div>
+                    <button class="door-toggle px-6 py-3 text-sm font-semibold border border-white/15 bg-black/30 hover:bg-black/50 transition-all rounded-xl hover:shadow-metal-glow" 
+                            onclick="toggleDoor('contact')" data-section="contact">
+                        افتح الباب
+                    </button>
+                </div>
+
+                <div class="door-container relative min-h-[280px] sm:min-h-[320px]" data-section="contact">
+                    <div class="door-glow-effect absolute inset-0 opacity-0 transition-opacity duration-500 pointer-events-none"></div>
+                    <div class="door-panel absolute top-0 bottom-0 right-1/2 w-1/2 rounded-r-2xl transition-transform duration-700 ease-out transform translate-x-0" data-door="right"></div>
+                    <div class="door-panel absolute top-0 bottom-0 left-1/2 w-1/2 rounded-l-2xl transition-transform duration-700 ease-out transform translate-x-0" data-door="left"></div>
+                    
+                    <div class="door-content relative z-10 p-6 sm:p-8 opacity-0 transition-all duration-500 transform translate-y-4">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-xl font-bold text-gold mb-6">معلومات التواصل</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center gap-4 p-4 bg-black/30 rounded-lg border border-white/10">
+                                        <span class="text-gold text-xl">📱</span>
+                                        <div>
+                                            <p class="font-semibold text-zinc-200">واتساب</p>
+                                            <a href="https://wa.me/201000000000" class="text-gold hover:underline">+20 100 000 0000</a>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 p-4 bg-black/30 rounded-lg border border-white/10">
+                                        <span class="text-gold text-xl">📞</span>
+                                        <div>
+                                            <p class="font-semibold text-zinc-200">تليفون</p>
+                                            <p class="text-zinc-300">02-00000000</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 p-4 bg-black/30 rounded-lg border border-white/10">
+                                        <span class="text-gold text-xl">📧</span>
+                                        <div>
+                                            <p class="font-semibold text-zinc-200">إيميل</p>
+                                            <a href="mailto:info@kingmetal.eg" class="text-gold hover:underline">info@kingmetal.eg</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gold mb-6">ساعات العمل</h3>
+                                <div class="space-y-3 bg-black/30 p-6 rounded-lg border border-white/10">
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-300">السبت - الخميس</span>
+                                        <span class="text-zinc-200 font-semibold">8:00 - 17:00</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-zinc-300">الجمعة</span>
+                                        <span class="text-zinc-200 font-semibold">مغلق</span>
+                                    </div>
+                                    <div class="border-t border-white/10 pt-3 mt-4">
+                                        <p class="text-zinc-400 text-sm">
+                                            خدمة الطوارئ متاحة 24/7
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 border-t border-white/10 bg-black/30 nav-blur">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <svg class="w-6 h-6 crown-glow" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="footerCrownGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffd700"/>
+                                <stop offset="50%" style="stop-color:#d4af37"/>
+                                <stop offset="100%" style="stop-color:#b8941f"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="10" y="60" width="80" height="15" fill="url(#footerCrownGradient)" stroke="#ffd700" stroke-width="1"/>
+                        <polygon points="15,60 25,25 35,60" fill="url(#footerCrownGradient)" stroke="#ffd700" stroke-width="1"/>
+                        <polygon points="30,60 40,15 50,60" fill="url(#footerCrownGradient)" stroke="#ffd700" stroke-width="1"/>
+                        <polygon points="45,60 55,20 65,60" fill="url(#footerCrownGradient)" stroke="#ffd700" stroke-width="1"/>
+                        <polygon points="60,60 70,25 80,60" fill="url(#footerCrownGradient)" stroke="#ffd700" stroke-width="1"/>
+                        <circle cx="40" cy="35" r="3" fill="#ffffff" opacity="0.8"/>
+                        <circle cx="55" cy="40" r="2" fill="#ffffff" opacity="0.8"/>
+                    </svg>
+                    <div>
+                        <p class="metallic-text font-bold">KING METAL</p>
+                        <p class="text-gold text-sm">ملوك الألوميتال في مصر</p>
+                    </div>
+                </div>
+                <p class="text-zinc-400 text-sm">
+                    © 2024 KING METAL. جميع الحقوق محفوظة.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // TODO: Implement business logic, API calls, or state management
+        
+        (function() {
+            let openDoors = new Set();
+
+            function toggleMobileMenu() {
+                const menu = document.getElementById('mobileMenu');
+                menu.classList.toggle('hidden');
+            }
+            
+            function toggleDoor(sectionId) {
+                const container = document.querySelector(`[data-section="${sectionId}"]`);
+                const button = document.querySelector(`button[data-section="${sectionId}"]`);
+                const rightPanel = container.querySelector('[data-door="right"]');
+                const leftPanel = container.querySelector('[data-door="left"]');
+                const content = container.querySelector('.door-content');
+                const glowEffect = container.querySelector('.door-glow-effect');
+                
+                const isOpen = openDoors.has(sectionId);
+                
+                if (isOpen) {
+                    // Close door
+                    rightPanel.style.transform = 'translateX(0%)';
+                    leftPanel.style.transform = 'translateX(0%)';
+                    content.style.opacity = '0';
+                    content.style.transform = 'translateY(16px)';
+                    glowEffect.style.opacity = '0';
+                    button.textContent = 'افتح الباب';
+                    openDoors.delete(sectionId);
+                } else {
+                    // Open door
+                    rightPanel.style.transform = 'translateX(-90%)';
+                    leftPanel.style.transform = 'translateX(90%)';
+                    
+                    setTimeout(() => {
+                        content.style.opacity = '1';
+                        content.style.transform = 'translateY(0)';
+                        glowEffect.style.opacity = '1';
+                    }, 300);
+                    
+                    button.textContent = 'اقفل الباب';
+                    openDoors.add(sectionId);
+                }
+            }
+            
+            // Expose functions to global scope
+            window.toggleMobileMenu = toggleMobileMenu;
+            window.toggleDoor = toggleDoor;
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
